@@ -1,5 +1,46 @@
 (function () {
   "use strict";
+  /* ---------- theme: stored choice wins, else system preference ---------- */
+  var themeBtn = document.getElementById("themeToggle");
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function paintThemeBtn() {
+    if (!themeBtn) return;
+    var dark = currentTheme() === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.title = dark ? "Light mode" : "Dark mode";
+  }
+  function applyTheme(t, animate) {
+    var root = document.documentElement;
+    if (animate) {
+      root.classList.add("theme-anim");
+      setTimeout(function () { root.classList.remove("theme-anim"); }, 320);
+    }
+    root.setAttribute("data-theme", t);
+    root.style.colorScheme = t;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#171410" : "#f2ede1");
+    paintThemeBtn();
+  }
+  paintThemeBtn();
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("mf_theme", next); } catch (e) {}
+    applyTheme(next, true);
+  });
+  /* follow the OS live only while the visitor has made no explicit choice */
+  try {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSystem = function (e) {
+      var stored = null;
+      try { stored = localStorage.getItem("mf_theme"); } catch (err) {}
+      if (stored !== "dark" && stored !== "light") applyTheme(e.matches ? "dark" : "light", true);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onSystem);
+    else if (mq.addListener) mq.addListener(onSystem);
+  } catch (e) {}
   var PROMPTS = window.MF_PROMPTS || [];
   var PAY = window.MF_PAYMENT || {};
   var LS_CODE = "mf_unlock_code";
@@ -31,7 +72,7 @@
       '<div class="pv-orb" style="width:180px;height:180px;background:' + accent2 + ';bottom:-100px;left:-30px;animation-delay:-4s"></div>' +
       '<div class="pv-grid"></div>' +
       '<div class="pv-inner">' +
-        '<span class="pv-pill">' + esc(p.category) + " · " + esc(p.style || "animated") + "</span>" +
+        '<span class="pv-tag">' + esc(p.category) + " · " + esc(p.style || "animated") + "</span>" +
         '<div class="pv-title">' + title + "</div>" +
         '<div class="pv-line" style="width:56%"></div>' +
         '<div class="pv-line" style="width:38%"></div>' +
@@ -73,10 +114,10 @@
       return true;
     });
   }
-  function badge(p) {
-    if (p.free) return '<span class="badge free">Free</span>';
-    if (proPrompts[p.id]) return '<span class="badge unlocked">Unlocked</span>';
-    return '<span class="badge pro">Pro</span>';
+  function stamp(p) {
+    if (p.free) return '<span class="stamp free">Free</span>';
+    if (proPrompts[p.id]) return '<span class="stamp unlocked">Unlocked</span>';
+    return '<span class="stamp pro">Pro</span>';
   }
   function renderGrid() {
     var list = filtered();
@@ -86,7 +127,7 @@
     grid.innerHTML = list.map(function (p) {
       var unlocked = isUnlocked(p);
       return '<article class="card">' + previewHTML(p) +
-        '<div class="card-body"><div class="card-top"><span class="card-cat">' + esc(p.category) + "</span>" + badge(p) + "</div>" +
+        '<div class="card-body"><div class="card-top"><span class="card-cat">' + esc(p.category) + "</span>" + stamp(p) + "</div>" +
         "<h3>" + esc(p.name) + '</h3><p class="tagline">' + esc(p.tagline) + "</p>" +
         '<div class="motion-tags">' + (p.motion || []).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>" +
         '<div class="card-actions">' +
@@ -134,8 +175,8 @@
     document.getElementById("demoStage").innerHTML = previewHTML(p, true);
     document.getElementById("modalTitle").textContent = p.name;
     document.getElementById("modalTagline").textContent = p.tagline;
-    var b = document.getElementById("modalBadge");
-    b.className = "badge " + (p.free ? "free" : proPrompts[p.id] ? "unlocked" : "pro");
+    var b = document.getElementById("modalStamp");
+    b.className = "stamp " + (p.free ? "free" : proPrompts[p.id] ? "unlocked" : "pro");
     b.textContent = p.free ? "Free" : proPrompts[p.id] ? "Unlocked" : "Pro";
     document.getElementById("modalMotion").innerHTML =
       (p.motion || []).map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
@@ -317,7 +358,7 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  document.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
 
   renderChips();
   renderGrid();

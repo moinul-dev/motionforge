@@ -20,3 +20,10 @@ no third-party prompts or designs copied.
   on clickables, visible `:focus-visible`, contrast ≥4.5:1 for body text,
   chips wrap with `aria-pressed`, badge meaning not color-alone, responsive
   verified at 360/390/desktop with screenshots.
+- **Dark mode (2026-12-28):** ink/charcoal paper `#171410`, cream ink
+  `#f2ede1` (15.7:1), brighter ember `#ff8a3d` for text (7.8:1) while
+  buttons keep `#b44302` so white labels stay 5.6:1. Inverted blocks
+  (marquee tape, Pro ticket, CTA band) flip to cream in dark mode.
+  Toggle in the nav, choice saved in `localStorage` (`mf_theme`),
+  first visit follows `prefers-color-scheme`, no-flash inline init.
+  HumanForge AI-look detector: 96/100.

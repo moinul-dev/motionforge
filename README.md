@@ -7,6 +7,8 @@ websites. Preview every design live, paste the prompt into Claude, Cursor,
 Lovable, Bolt or v0, and ship a landing page that moves.
 
 - **8 prompts free** — full design specs, copy instantly, commercial license.
+- **Light + dark mode** — editorial paper by day, ink paper by night;
+  toggle in the nav, remembered on your device, follows your system first visit.
 - **Pro $19 lifetime** — all 32 prompts plus every future monthly drop.
   No subscription. Pay by Binance USDT (BEP20), bKash / Nagad / Rocket / Upay,
   or Payoneer (contact first). Activation is manual: submit your transaction
