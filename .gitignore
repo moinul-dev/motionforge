@@ -1,0 +1,5 @@
+qa/
+*.key
+admin-key*.txt
+.env
+.admin-key

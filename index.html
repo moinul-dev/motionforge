@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionForge — Animated Website Prompts That Ship</title>
+<meta name="description" content="MotionForge is a library of 32 premium, copy-paste design prompts for animated websites. Preview every design live, paste into Claude, Cursor, Lovable or Bolt, and ship a site that moves. 8 prompts free, Pro $19 lifetime.">
+<link rel="canonical" href="https://motionforge.moinulstudio.xyz/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MotionForge">
+<meta property="og:title" content="MotionForge — Animated Website Prompts That Ship">
+<meta property="og:description" content="32 premium copy-paste prompts for animated websites, each with a live preview. 8 free. Pro $19 lifetime, no subscription.">
+<meta property="og:url" content="https://motionforge.moinulstudio.xyz/">
+<meta property="og:image" content="https://motionforge.moinulstudio.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MotionForge — Animated Website Prompts That Ship">
+<meta name="twitter:description" content="32 premium copy-paste prompts for animated websites, each with a live preview. 8 free. Pro $19 lifetime.">
+<meta name="twitter:image" content="https://motionforge.moinulstudio.xyz/og-image.png">
+<meta name="theme-color" content="#f2ede1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"MotionForge Pro","description":"Library of 32 premium copy-paste design prompts for animated websites, each with a live preview.","brand":{"@type":"Brand","name":"MotionForge"},"offers":{"@type":"Offer","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://motionforge.moinulstudio.xyz/#pricing"}}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="MotionForge home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14141d"/><path d="M14 46V18l10 16 8-12 8 12 10-16v28" fill="none" stroke="#ff7a18" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="4" fill="#ffd166"/></svg>
+    <span>Motion<em>Forge</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#library">Library</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn ghost sm" id="unlockBtn" type="button">Unlock Pro</button>
+    <a class="btn primary sm" href="#pricing">Get Pro — $19</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="hero-side" aria-hidden="true">EST. 2026 — DHAKA / WORLDWIDE — VOL. 01</p>
+    <div class="hero-main">
+      <p class="eyebrow reveal"><span class="dot"></span> A prompt library for animated websites</p>
+      <h1 class="reveal"><span class="line">Sites that</span><span class="line"><em>move,</em> from</span><span class="line">one paste<span class="period">.</span></span></h1>
+      <div class="hero-row reveal">
+        <p class="sub">Thirty-two hand-forged design prompts. Preview each one live — real layout, real motion — then paste it into Claude, Cursor, Lovable or Bolt and ship a page with a pulse, not a template.</p>
+        <div class="hero-cta">
+          <a class="btn primary lg" href="#library">Browse the library ↓</a>
+          <a class="btn ghost lg" href="#pricing">Pro — $19 lifetime</a>
+        </div>
+      </div>
+      <ul class="hero-stats reveal">
+        <li><span class="idx">№ 01</span><strong data-count="32">32</strong><span>design prompts</span></li>
+        <li><span class="idx">№ 02</span><strong data-count="8">8</strong><span>free forever</span></li>
+        <li><span class="idx">№ 03</span><strong data-count="12">12</strong><span>categories</span></li>
+        <li><span class="idx">№ 04</span><strong>$19</strong><span>once, no subscription</span></li>
+      </ul>
+    </div>
+    <div class="sticker reveal" aria-hidden="true">8 FREE<br>PROMPTS<br><span>no card →</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="section" id="library">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The library</p>
+      <h2>Pick a design. See it move. Paste it.</h2>
+      <p>Every card is a live, animated preview of the design its prompt builds. Free prompts copy instantly; Pro prompts unlock with your code.</p>
+    </div>
+    <div class="toolbar reveal">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search prompts — try “fintech” or “dark”" aria-label="Search prompts">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <p class="result-count" id="resultCount" role="status"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyState" hidden>No prompts match that search yet. Try another word, or clear the filter.</p>
+  </section>
+
+  <section class="section" id="how">
+    <div class="sec-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps to a site that moves</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><span class="step-num">01</span><h3>Preview it live</h3><p>Open any card and watch the actual animated hero the prompt produces — layout, palette and motion, before you commit.</p></article>
+      <article class="step reveal"><span class="step-num">02</span><h3>Copy the prompt</h3><p>Each prompt is a full design spec: layout, type, exact colors, motion system, sections and responsive rules. One click copies it all.</p></article>
+      <article class="step reveal"><span class="step-num">03</span><h3>Paste &amp; ship</h3><p>Drop it into Claude, Cursor, Lovable, Bolt or v0. The AI builds the page; you swap in your words and launch.</p></article>
+    </div>
+    <div class="tools reveal" aria-label="Works with">
+      <span>Works with</span>
+      <ul><li>Claude</li><li>Cursor</li><li>Lovable</li><li>Bolt</li><li>v0</li><li>Replit</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Free to start. $19 to own it all.</h2>
+      <p>No subscription, no card required to start. Pay once, keep every prompt and every future drop.</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul>
+          <li>8 full design prompts</li>
+          <li>Live animated previews</li>
+          <li>Copy-paste into any AI builder</li>
+          <li>Use on client &amp; personal work</li>
+        </ul>
+        <a class="btn ghost" href="#library">Start free</a>
+      </article>
+      <article class="plan pro reveal">
+        <span class="plan-badge">Launch price</span>
+        <h3>MotionForge Pro</h3>
+        <p class="price">$19 <small>lifetime</small></p>
+        <ul>
+          <li>All 32 prompts unlocked</li>
+          <li>Every future monthly drop included</li>
+          <li>Agency, SaaS, fintech, portfolio &amp; more</li>
+          <li>Commercial license — client work OK</li>
+          <li>Manual activation, usually within 24h</li>
+        </ul>
+        <a class="btn primary" href="#claim">Get Pro — $19</a>
+        <p class="plan-note">Pay by Binance USDT (BEP20), bKash / Nagad / Rocket / Upay, or Payoneer (contact first).</p>
+      </article>
+    </div>
+
+    <div class="claim reveal" id="claim">
+      <h3>Claim your Pro unlock</h3>
+      <p>Pay using one method below, then send us the transaction ID. We verify manually and email your unlock code — usually within 24 hours.</p>
+      <div class="pay-methods" id="payMethods"></div>
+      <form id="claimForm">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" placeholder="Full name"></label>
+        <label>Email for the unlock code<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Payment method
+          <select name="method" required>
+            <option value="binance-usdt">Binance USDT (BEP20)</option>
+            <option value="bkash">bKash</option>
+            <option value="nagad">Nagad</option>
+            <option value="rocket">Rocket</option>
+            <option value="upay">Upay</option>
+            <option value="payoneer">Payoneer</option>
+          </select>
+        </label>
+        <label>Transaction ID<input name="reference" required maxlength="160" placeholder="TxID / TrxID from your payment"></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn primary lg" type="submit">Send claim</button>
+        <p class="form-msg" id="claimMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered straight</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>What exactly am I buying?</summary><p>Design prompts — detailed, copy-paste specifications that tell an AI builder exactly how to build an animated website: layout, typography, colors, motion and sections. You paste a prompt into Claude, Cursor, Lovable, Bolt or v0 and it builds the page. MotionForge itself is not a website builder or host.</p></details>
+      <details class="reveal"><summary>Do I need a paid AI tool to use these?</summary><p>No. The prompts work with free tiers of popular AI builders, and with plain HTML/CSS/JS if you ask the AI for a single file. A paid builder gives you more generations, but it is not required.</p></details>
+      <details class="reveal"><summary>Can I use the designs for client work?</summary><p>Yes. Both free and Pro prompts include a commercial license: build client sites, sell the finished website, keep the profit. You may not resell or redistribute the prompts themselves.</p></details>
+      <details class="reveal"><summary>How does activation work?</summary><p>After payment, submit the claim form with your transaction ID. We verify it manually and email you an unlock code, usually within 24 hours. Enter the code once on this site and every Pro prompt unlocks on your device.</p></details>
+      <details class="reveal"><summary>What if a prompt does not build well?</summary><p>Email us at <a href="mailto:hello@moinulstudio.xyz">hello@moinulstudio.xyz</a> with the prompt name and the tool you used. We will help you fix the output or improve the prompt — that feedback shapes the monthly drops.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-band reveal">
+    <h2>Your next landing page could move like this.</h2>
+    <p>Start with 8 free prompts today. Own all 32 for $19, once.</p>
+    <a class="btn primary lg" href="#library">Browse free prompts</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>MotionForge</strong> — forged by <a href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Studio</a> in Bangladesh, for builders everywhere.</p>
+  <p><a href="mailto:hello@moinulstudio.xyz">hello@moinulstudio.xyz</a> · <a href="https://github.com/moinul-dev/motionforge" target="_blank" rel="noopener">GitHub</a> · <a href="#pricing">Pricing</a></p>
+</footer>
+
+<div class="modal" id="previewModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Close preview">×</button>
+    <div class="demo-stage" id="demoStage"></div>
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalTagline"></p>
+        </div>
+        <span class="badge" id="modalBadge"></span>
+      </div>
+      <ul class="motion-list" id="modalMotion"></ul>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>Design prompt</span>
+          <button class="btn primary sm" id="copyPromptBtn" type="button">Copy prompt</button>
+        </div>
+        <pre id="promptText" tabindex="0"></pre>
+      </div>
+      <p class="form-msg" id="modalMsg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="unlockModal" hidden role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+  <div class="modal-backdrop" data-close-unlock></div>
+  <div class="modal-card small">
+    <button class="modal-x" data-close-unlock aria-label="Close unlock">×</button>
+    <div class="modal-body">
+      <h3 id="unlockTitle">Unlock MotionForge Pro</h3>
+      <p>Paste the unlock code we emailed you after payment. It unlocks every Pro prompt on this device.</p>
+      <form id="unlockForm">
+        <label>Unlock code<input name="code" required maxlength="64" placeholder="MF-XXXX-XXXX" autocomplete="off"></label>
+        <button class="btn primary lg" type="submit">Unlock all prompts</button>
+        <p class="form-msg" id="unlockMsg" role="status"></p>
+      </form>
+      <p class="plan-note">No code yet? <a href="#claim" data-close-unlock>Get Pro for $19</a> and we will email your code after payment.</p>
+    </div>
+  </div>
+</div>
+
+<section class="owner" id="owner" hidden>
+  <h2>Owner admin</h2>
+  <p>Enter the admin key to view claims and generate unlock codes. The key never leaves this device except to this site's API.</p>
+  <form id="ownerForm">
+    <label>Admin key<input name="key" type="password" required autocomplete="off"></label>
+    <button class="btn primary" type="submit">Load claims</button>
+  </form>
+  <div id="ownerClaims"></div>
+  <form id="ownerCodeForm" hidden>
+    <label>Buyer email<input name="email" type="email" required></label>
+    <button class="btn ghost" type="submit">Generate unlock code</button>
+    <p class="form-msg" id="ownerMsg" role="status"></p>
+  </form>
+</section>
+
+<script src="config.js"></script>
+<script src="prompts-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
