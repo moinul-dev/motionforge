@@ -20,6 +20,18 @@ function isAdmin(request, env) {
   return diff === 0;
 }
 
+async function rateLimit(kv, bucket, request, max) {
+  // Per-IP daily cap (KV, best-effort). IP comes from Cloudflare, never stored raw in claims.
+  if (!kv) return false;
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `rl:${bucket}:${day}:${ip}`;
+  const count = parseInt((await kv.get(key)) || "0", 10);
+  if (count >= max) return true;
+  await kv.put(key, String(count + 1), { expirationTtl: 90000 });
+  return false;
+}
+
 async function handleClaim(request, env) {
   if (request.headers.get("x-mf") !== "1") return json({ error: "Bad request." }, 400);
   let body;
@@ -34,6 +46,9 @@ async function handleClaim(request, env) {
   }
   if (!env.MF_KV) return json({ error: "Claim storage is not ready yet. Please email us your payment details instead." }, 503);
 
+  if (await rateLimit(env.MF_KV, "claim", request, 10)) {
+    return json({ error: "Too many claims from this connection today. Please email us instead." }, 429);
+  }
   const day = new Date().toISOString().slice(0, 10);
   const rateKey = `rate:${day}:${email}`;
   const count = parseInt((await env.MF_KV.get(rateKey)) || "0", 10);
@@ -56,6 +71,9 @@ async function handleUnlock(request, env) {
   const code = clean(body.code, 64).toUpperCase();
   if (!code) return json({ error: "Enter your unlock code." }, 400);
   if (!env.MF_KV) return json({ error: "Unlock is not ready yet. Please email us." }, 503);
+  if (await rateLimit(env.MF_KV, "unlock", request, 30)) {
+    return json({ error: "Too many unlock attempts today. Please email us for help." }, 429);
+  }
   const record = await env.MF_KV.get(`code:${code}`);
   if (!record) return json({ error: "That code did not work. Check it and try again, or email us for help." }, 403);
   const prompts = await env.MF_KV.get("pro:prompts");
@@ -64,6 +82,7 @@ async function handleUnlock(request, env) {
 }
 
 async function handleAdminClaims(request, env) {
+  if (await rateLimit(env.MF_KV, "admin", request, 60)) return json({ error: "Too many attempts. Try again later." }, 429);
   if (!isAdmin(request, env)) return json({ error: "Wrong admin key." }, 403);
   if (!env.MF_KV) return json({ error: "KV not bound." }, 503);
   const list = await env.MF_KV.list({ prefix: "claim:", limit: 100 });
@@ -77,6 +96,7 @@ async function handleAdminClaims(request, env) {
 }
 
 async function handleAdminCodes(request, env) {
+  if (await rateLimit(env.MF_KV, "admin", request, 60)) return json({ error: "Too many attempts. Try again later." }, 429);
   if (!isAdmin(request, env)) return json({ error: "Wrong admin key." }, 403);
   if (!env.MF_KV) return json({ error: "KV not bound." }, 503);
   let body;
@@ -92,6 +112,7 @@ async function handleAdminCodes(request, env) {
 }
 
 async function handleAdminPrompts(request, env) {
+  if (await rateLimit(env.MF_KV, "admin", request, 60)) return json({ error: "Too many attempts. Try again later." }, 429);
   if (!isAdmin(request, env)) return json({ error: "Wrong admin key." }, 403);
   if (!env.MF_KV) return json({ error: "KV not bound." }, 503);
   let body;
@@ -113,8 +134,9 @@ const SECURITY_HEADERS = {
   "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
   "content-security-policy":
-    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'",
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
 };
 
 export default {
